@@ -119,7 +119,21 @@ export default function App() {
     setError(null);
     try {
       const res = await fetch('/api/workspace');
-      if (!res.ok) throw new Error('Failed to load workspace data');
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok) {
+        let detail = '';
+        if (contentType.includes('application/json')) {
+          const body = (await res.json().catch(() => ({}))) as { error?: string };
+          detail = body.error ? `: ${body.error}` : '';
+        }
+        if (res.status === 401) {
+          throw new Error(`Authentication required to load workspace (HTTP 401)${detail}`);
+        }
+        throw new Error(`Failed to load workspace data (HTTP ${res.status}${detail})`);
+      }
+      if (!contentType.includes('application/json')) {
+        throw new Error('Failed to load workspace data: API returned non-JSON response');
+      }
       const data = (await res.json()) as WorkspaceSnapshot;
       setSnapshot(data);
     } catch (err) {
