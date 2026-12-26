@@ -1,0 +1,14 @@
+{
+  "record_id": "5547cd4a-83ec-4ae3-af64-277aa1cb185c",
+  "source_file": "progress_note_good.txt",
+  "patient_id": "MRN-4829103",
+  "document_type": "PROGRESS_NOTE",
+  "document_date": "2024-03-15",
+  "page_count": 1,
+  "barcode": "CD-348CE86E6C46",
+  "classification_confidence": 1.0,
+  "ocr_confidence": 88.0,
+  "quality_status": "PASS",
+  "indexed_at": "2026-12-24T20:17:54.717369+00:00",
+  "metadata": {}
+}

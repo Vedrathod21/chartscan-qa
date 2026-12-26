@@ -1,0 +1,11 @@
+{
+  "batch_id": "e30127e8-f824-4ce8-a9d3-8e7a000eb37f",
+  "total": 5,
+  "passed": 3,
+  "failed": 0,
+  "quarantined": 2,
+  "indexed": 3,
+  "pass_rate": 0.6,
+  "started_at": "2026-12-24T20:17:38.949410+00:00",
+  "finished_at": "2026-12-24T20:17:41.588325+00:00"
+}

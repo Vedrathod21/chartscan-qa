@@ -1,0 +1,17 @@
+============================================================
+  CHARTSCAN QA  |  Cloud Dynasty
+  Beyond Boundaries. Beyond Time.
+============================================================
+  Batch ID     : dbb69063-b30f-4ef7-a59e-569573572938
+  Total        : 5
+  Passed       : 3
+  Failed       : 0
+  Quarantined  : 2
+  Indexed      : 3
+  Pass rate    : 60.0%
+============================================================
+  [INDEXED     ] progress_note_good.txt         type=PROGRESS_NOTE      status=PASS
+  [INDEXED     ] discharge_summary_good.txt     type=DISCHARGE_SUMMARY  status=PASS
+  [QUARANTINED ] blurry_scan_fail.txt           type=UNKNOWN            status=QUARANTINE
+  [INDEXED     ] operative_report_good.txt      type=OPERATIVE_REPORT   status=PASS
+  [QUARANTINED ] unknown_no_mrn.txt             type=UNKNOWN            status=QUARANTINE

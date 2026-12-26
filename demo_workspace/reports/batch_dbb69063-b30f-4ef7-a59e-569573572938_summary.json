@@ -1,0 +1,11 @@
+{
+  "batch_id": "dbb69063-b30f-4ef7-a59e-569573572938",
+  "total": 5,
+  "passed": 3,
+  "failed": 0,
+  "quarantined": 2,
+  "indexed": 3,
+  "pass_rate": 0.6,
+  "started_at": "2026-12-24T20:17:54.716313+00:00",
+  "finished_at": "2026-12-24T20:17:58.075198+00:00"
+}

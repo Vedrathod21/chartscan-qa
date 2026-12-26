@@ -1,0 +1,14 @@
+[
+  {
+    "file": "progress_note_good.txt",
+    "text": "PROGRESS NOTE\nMRN: MRN-4829103\nDate: 03/15/2024\nPatient is stable. Vitals within normal limits. Continue current plan of care. SOAP note documented.",
+    "metrics": {"sharpness": 72.0, "contrast": 48.0, "brightness": 55.0, "skew_degrees": 0.8, "page_coverage": 0.88},
+    "ocr_confidence": 88.0
+  },
+  {
+    "file": "blurry_scan_fail.txt",
+    "text": "pr0gress n0te  ##@@  unreadable  ???  ",
+    "metrics": {"sharpness": 18.0, "contrast": 12.0, "brightness": 15.0, "skew_degrees": 8.5, "page_coverage": 0.40},
+    "ocr_confidence": 28.0
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "report_id": "7e8894a4-a3ac-489e-87bd-edf20aa6b6c2",
+  "source_file": "progress_note_good.txt",
+  "quality_status": "PASS",
+  "findings": [],
+  "metrics": {
+    "sharpness": 72.0,
+    "contrast": 48.0,
+    "brightness": 55.0,
+    "skew_degrees": 0.8,
+    "page_coverage": 0.88,
+    "ocr_confidence": 88.0,
+    "readable_ratio": 1.0,
+    "blank_ratio": 0.0,
+    "char_count": 148.0
+  },
+  "classification": "PROGRESS_NOTE",
+  "classification_confidence": 1.0,
+  "extracted_patient_id": "MRN-4829103",
+  "extracted_date": "2024-03-15",
+  "ocr_text_preview": "PROGRESS NOTE\nMRN: MRN-4829103\nDate: 03/15/2024\nPatient is stable. Vitals within normal limits. Continue current plan of care. SOAP note documented.",
+  "index_record": {
+    "record_id": "5547cd4a-83ec-4ae3-af64-277aa1cb185c",
+    "source_file": "progress_note_good.txt",
+    "patient_id": "MRN-4829103",
+    "document_type": "PROGRESS_NOTE",
+    "document_date": "2024-03-15",
+    "page_count": 1,
+    "barcode": "CD-348CE86E6C46",
+    "classification_confidence": 1.0,
+    "ocr_confidence": 88.0,
+    "quality_status": "PASS",
+    "indexed_at": "2026-12-24T20:17:54.717369+00:00",
+    "metadata": {}
+  },
+  "retry_count": 0,
+  "action": "INDEXED",
+  "created_at": "2026-12-24T20:17:54.717307+00:00",
+  "error_count": 0,
+  "warning_count": 0
+}

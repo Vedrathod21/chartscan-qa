@@ -1,0 +1,250 @@
+{
+  "batch_id": "dbb69063-b30f-4ef7-a59e-569573572938",
+  "total": 5,
+  "passed": 3,
+  "failed": 0,
+  "quarantined": 2,
+  "indexed": 3,
+  "pass_rate": 0.6,
+  "started_at": "2026-12-24T20:17:54.716313+00:00",
+  "finished_at": "2026-12-24T20:17:58.075198+00:00",
+  "reports": [
+    {
+      "report_id": "7e8894a4-a3ac-489e-87bd-edf20aa6b6c2",
+      "source_file": "progress_note_good.txt",
+      "quality_status": "PASS",
+      "findings": [],
+      "metrics": {
+        "sharpness": 72.0,
+        "contrast": 48.0,
+        "brightness": 55.0,
+        "skew_degrees": 0.8,
+        "page_coverage": 0.88,
+        "ocr_confidence": 88.0,
+        "readable_ratio": 1.0,
+        "blank_ratio": 0.0,
+        "char_count": 148.0
+      },
+      "classification": "PROGRESS_NOTE",
+      "classification_confidence": 1.0,
+      "extracted_patient_id": "MRN-4829103",
+      "extracted_date": "2024-03-15",
+      "ocr_text_preview": "PROGRESS NOTE\nMRN: MRN-4829103\nDate: 03/15/2024\nPatient is stable. Vitals within normal limits. Continue current plan of care. SOAP note documented.",
+      "index_record": {
+        "record_id": "5547cd4a-83ec-4ae3-af64-277aa1cb185c",
+        "source_file": "progress_note_good.txt",
+        "patient_id": "MRN-4829103",
+        "document_type": "PROGRESS_NOTE",
+        "document_date": "2024-03-15",
+        "page_count": 1,
+        "barcode": "CD-348CE86E6C46",
+        "classification_confidence": 1.0,
+        "ocr_confidence": 88.0,
+        "quality_status": "PASS",
+        "indexed_at": "2026-12-24T20:17:54.717369+00:00",
+        "metadata": {}
+      },
+      "retry_count": 0,
+      "action": "INDEXED",
+      "created_at": "2026-12-24T20:17:54.717307+00:00",
+      "error_count": 0,
+      "warning_count": 0
+    },
+    {
+      "report_id": "a27da2fe-1d84-4cad-bc44-e1a0f25d88cc",
+      "source_file": "discharge_summary_good.txt",
+      "quality_status": "PASS",
+      "findings": [],
+      "metrics": {
+        "sharpness": 65.0,
+        "contrast": 42.0,
+        "brightness": 50.0,
+        "skew_degrees": 1.2,
+        "page_coverage": 0.9,
+        "ocr_confidence": 82.0,
+        "readable_ratio": 1.0,
+        "blank_ratio": 0.0,
+        "char_count": 174.0
+      },
+      "classification": "DISCHARGE_SUMMARY",
+      "classification_confidence": 1.0,
+      "extracted_patient_id": "7721045",
+      "extracted_date": "2024-04-2002",
+      "ocr_text_preview": "DISCHARGE SUMMARY\nMedical Record Number: 7721045\nService Date: 2024-04-02\nHospital course: Patient admitted for pneumonia. Treated with antibiotics. Ready for discharge home.",
+      "index_record": {
+        "record_id": "4bf1f050-3b26-47c6-8509-429e35556c78",
+        "source_file": "discharge_summary_good.txt",
+        "patient_id": "7721045",
+        "document_type": "DISCHARGE_SUMMARY",
+        "document_date": "2024-04-2002",
+        "page_count": 1,
+        "barcode": "CD-549FBBCCFF61",
+        "classification_confidence": 1.0,
+        "ocr_confidence": 82.0,
+        "quality_status": "PASS",
+        "indexed_at": "2026-12-24T20:17:55.503782+00:00",
+        "metadata": {}
+      },
+      "retry_count": 0,
+      "action": "INDEXED",
+      "created_at": "2026-12-24T20:17:55.503725+00:00",
+      "error_count": 0,
+      "warning_count": 0
+    },
+    {
+      "report_id": "02242822-716c-497f-ad32-c905d8de76c2",
+      "source_file": "blurry_scan_fail.txt",
+      "quality_status": "QUARANTINE",
+      "findings": [
+        {
+          "code": "QA_SHARPNESS_LOW",
+          "message": "Sharpness 18.0 below minimum 40.0",
+          "severity": "ERROR",
+          "metric": "sharpness",
+          "value": 18.0,
+          "threshold": 40.0
+        },
+        {
+          "code": "QA_CONTRAST_LOW",
+          "message": "Contrast 12.0 below minimum 25.0",
+          "severity": "ERROR",
+          "metric": "contrast",
+          "value": 12.0,
+          "threshold": 25.0
+        },
+        {
+          "code": "QA_BRIGHTNESS_LOW",
+          "message": "Brightness 15.0 too dark (min 20.0)",
+          "severity": "ERROR",
+          "metric": "brightness",
+          "value": 15.0,
+          "threshold": 20.0
+        },
+        {
+          "code": "QA_SKEW_HIGH",
+          "message": "Skew 8.5\u00b0 exceeds \u00b15.0\u00b0",
+          "severity": "WARNING",
+          "metric": "skew_degrees",
+          "value": 8.5,
+          "threshold": 5.0
+        },
+        {
+          "code": "QA_COVERAGE_LOW",
+          "message": "Page coverage 0.40 below 0.7",
+          "severity": "ERROR",
+          "metric": "page_coverage",
+          "value": 0.4,
+          "threshold": 0.7
+        },
+        {
+          "code": "QA_OCR_CONFIDENCE_LOW",
+          "message": "OCR confidence 28.0 below minimum 55.0",
+          "severity": "ERROR",
+          "metric": "ocr_confidence",
+          "value": 28.0,
+          "threshold": 55.0
+        }
+      ],
+      "metrics": {
+        "sharpness": 18.0,
+        "contrast": 12.0,
+        "brightness": 15.0,
+        "skew_degrees": 8.5,
+        "page_coverage": 0.4,
+        "ocr_confidence": 28.0,
+        "readable_ratio": 0.868421052631579,
+        "blank_ratio": 0.13157894736842102,
+        "char_count": 38.0
+      },
+      "classification": "UNKNOWN",
+      "classification_confidence": 0.0,
+      "extracted_patient_id": null,
+      "extracted_date": null,
+      "ocr_text_preview": "pr0gress n0te  ##@@  unreadable  ???  ",
+      "index_record": null,
+      "retry_count": 2,
+      "action": "QUARANTINED",
+      "created_at": "2026-12-24T20:17:56.320565+00:00",
+      "error_count": 5,
+      "warning_count": 1
+    },
+    {
+      "report_id": "524823b8-ba7d-4c32-9b1a-6e8ab22d4ba3",
+      "source_file": "operative_report_good.txt",
+      "quality_status": "PASS",
+      "findings": [],
+      "metrics": {
+        "sharpness": 80.0,
+        "contrast": 55.0,
+        "brightness": 58.0,
+        "skew_degrees": 0.3,
+        "page_coverage": 0.92,
+        "ocr_confidence": 91.0,
+        "readable_ratio": 1.0,
+        "blank_ratio": 0.0,
+        "char_count": 142.0
+      },
+      "classification": "OPERATIVE_REPORT",
+      "classification_confidence": 0.875,
+      "extracted_patient_id": "PT-99102",
+      "extracted_date": "2024-01-22",
+      "ocr_text_preview": "OPERATIVE REPORT\nPatient ID: PT-99102\nDate: 01/22/2024\nProcedure: Laparoscopic cholecystectomy. No complications. Specimens sent to pathology.",
+      "index_record": {
+        "record_id": "5ba77871-ec05-4dd1-a44f-398846343cfd",
+        "source_file": "operative_report_good.txt",
+        "patient_id": "PT-99102",
+        "document_type": "OPERATIVE_REPORT",
+        "document_date": "2024-01-22",
+        "page_count": 1,
+        "barcode": "CD-E2F3BBA947BC",
+        "classification_confidence": 0.875,
+        "ocr_confidence": 91.0,
+        "quality_status": "PASS",
+        "indexed_at": "2026-12-24T20:17:56.747732+00:00",
+        "metadata": {}
+      },
+      "retry_count": 0,
+      "action": "INDEXED",
+      "created_at": "2026-12-24T20:17:56.747674+00:00",
+      "error_count": 0,
+      "warning_count": 0
+    },
+    {
+      "report_id": "20434336-5a29-4439-bbe8-e61289fb1f4d",
+      "source_file": "unknown_no_mrn.txt",
+      "quality_status": "QUARANTINE",
+      "findings": [
+        {
+          "code": "INDEX_VALIDATION",
+          "message": "Document type UNKNOWN \u2014 classification failed",
+          "severity": "ERROR",
+          "metric": null,
+          "value": null,
+          "threshold": null
+        }
+      ],
+      "metrics": {
+        "sharpness": 60.0,
+        "contrast": 40.0,
+        "brightness": 52.0,
+        "skew_degrees": 1.0,
+        "page_coverage": 0.8,
+        "ocr_confidence": 70.0,
+        "readable_ratio": 1.0,
+        "blank_ratio": 0.0,
+        "char_count": 122.0
+      },
+      "classification": "UNKNOWN",
+      "classification_confidence": 0.0,
+      "extracted_patient_id": "ENTIFIER",
+      "extracted_date": null,
+      "ocr_text_preview": "This is a scanned page with clinical narrative but no clear document header and no patient identifier visible on the page.",
+      "index_record": null,
+      "retry_count": 0,
+      "action": "QUARANTINED",
+      "created_at": "2026-12-24T20:17:57.620777+00:00",
+      "error_count": 1,
+      "warning_count": 0
+    }
+  ]
+}
