@@ -1,0 +1,46 @@
+# CHARTSCAN QA — Cloud Dynasty Docker Compose
+# Optional PostgreSQL and OCR/CV worker services are provided as commented templates.
+# Provide strong secrets via environment variables or a local .env file (never commit secrets).
+
+services:
+  chartscan-qa:
+    build: .
+    container_name: chartscan-qa
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      CHARTSCAN_REQUIRE_AUTH: "${CHARTSCAN_REQUIRE_AUTH:-true}"
+      CHARTSCAN_SESSION_SECRET: "${CHARTSCAN_SESSION_SECRET:?Set CHARTSCAN_SESSION_SECRET}"
+      CHARTSCAN_MAX_UPLOAD_MB: "${CHARTSCAN_MAX_UPLOAD_MB:-25}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      OCR_WORKER_URL: "${OCR_WORKER_URL:-}"
+      S3_ENDPOINT: "${S3_ENDPOINT:-}"
+      S3_BUCKET: "${S3_BUCKET:-}"
+      HL7_MLLP_HOST: "${HL7_MLLP_HOST:-}"
+    volumes:
+      - chartscan_workspace:/app/demo_workspace
+    restart: unless-stopped
+
+  # Optional: External OCR & Computer Vision sidecar (Tesseract / PaddleOCR / OpenCV)
+  # ocr-worker:
+  #   image: your-registry/chartscan-ocr-worker:latest
+  #   ports:
+  #     - "8081:8080"
+  #   restart: unless-stopped
+
+  # Optional: PostgreSQL durable database (for future migration off local JSON/JSONL)
+  # postgres:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_DB: chartscan_qa
+  #     POSTGRES_USER: "${POSTGRES_USER:?Set POSTGRES_USER}"
+  #     POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}"
+  #   volumes:
+  #     - chartscan_pg:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+volumes:
+  chartscan_workspace:
+  # chartscan_pg:

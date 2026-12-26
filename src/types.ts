@@ -1,5 +1,5 @@
 import type { ChartScanConfig } from './chartscan/config';
-import type { BatchResult, BatchSummary, IndexRecord, QAReport } from './chartscan/models';
+import type { AuditEvent, BatchResult, BatchSummary, IndexRecord, QAReport } from './chartscan/models';
 
 export interface WorkspaceSnapshot {
   indexedRecords: IndexRecord[];
@@ -7,5 +7,6 @@ export interface WorkspaceSnapshot {
   quarantinedReports: QAReport[];
   batchSummaries: BatchSummary[];
   latestBatch: BatchResult | null;
+  auditEvents: AuditEvent[];
   config: ChartScanConfig;
 }

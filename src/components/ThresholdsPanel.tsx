@@ -32,50 +32,53 @@ export function ThresholdsPanel({ config, onSave, onReset, loading }: Thresholds
   };
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-lg border border-[#252F3D] bg-[#101827] p-5">
+    <form onSubmit={handleSubmit} className="space-y-6">
       <div className="border-b border-[#252F3D] pb-4">
-        <h2 className="text-base font-semibold text-[#F4F3EF]">Operational Thresholds & Gates</h2>
+        <h2 className="text-base font-semibold text-[#F4F3EF]">Operational thresholds and gates</h2>
         <p className="mt-1 text-sm text-[#929CAB]">
-          Configure quality thresholds, classification confidence, retry bounds, and indexing gates.
+          Configure scan quality minimums, classification confidence, retry bounds, and indexing gates.
         </p>
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {(
           [
-            ['min_sharpness', 'Min Sharpness (0-100)', 1],
-            ['min_contrast', 'Min Contrast (0-100)', 1],
-            ['min_brightness', 'Min Brightness (0-100)', 1],
-            ['max_brightness', 'Max Brightness (0-100)', 1],
-            ['min_ocr_confidence', 'Min OCR Confidence (0-100)', 1],
-            ['max_skew_degrees', 'Max Skew (degrees)', 0.5],
-            ['min_page_coverage', 'Min Page Coverage (0-1)', 0.05],
-            ['classification_confidence_threshold', 'Min Classification Confidence (0-1)', 0.05],
-            ['max_auto_retry', 'Max Auto Retries', 1],
+            ['min_sharpness', 'Min sharpness (0–100)', 1],
+            ['min_contrast', 'Min contrast (0–100)', 1],
+            ['min_brightness', 'Min brightness (0–100)', 1],
+            ['max_brightness', 'Max brightness (0–100)', 1],
+            ['min_ocr_confidence', 'Min OCR confidence (0–100)', 1],
+            ['max_skew_degrees', 'Max skew (degrees)', 0.5],
+            ['min_page_coverage', 'Min page coverage (0–1)', 0.05],
+            ['classification_confidence_threshold', 'Min classification confidence (0–1)', 0.05],
+            ['ambiguity_margin', 'Classification ambiguity margin (0–0.5)', 0.02],
+            ['max_auto_retry', 'Max auto retries', 1],
           ] as const
         ).map(([key, label, step]) => (
           <label key={key} className="block">
-            <span className="text-xs uppercase tracking-wider text-[#929CAB]">{label}</span>
+            <span className="text-xs text-[#929CAB]">{label}</span>
             <input
               type="number"
               step={step}
               value={draft[key]}
               onChange={(e) => setNum(key, e.target.value)}
-              className="mt-1 w-full rounded border border-[#252F3D] bg-[#030509] px-3 py-2 font-mono text-sm text-[#F4F3EF] focus:border-[#C8A96B] focus:outline-none"
+              className="mt-1 w-full rounded border border-[#252F3D] bg-[#080F1D] px-3 py-2 font-mono text-sm tabular-nums text-[#F4F3EF] focus:border-[#C8A96B] focus:outline-none"
             />
           </label>
         ))}
       </div>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 border-t border-[#252F3D] pt-5 sm:grid-cols-2 lg:grid-cols-3">
         {(
           [
-            ['require_patient_id', 'Require Patient ID / MRN'],
-            ['require_document_type', 'Require Known Document Type'],
-            ['require_document_date', 'Require Document Date'],
-            ['auto_barcode_if_missing', 'Auto-Generate Barcode (CD-...)'],
-            ['quarantine_on_fail', 'Quarantine on Gate Failure'],
-            ['promote_on_pass', 'Promote to Indexed on Pass'],
+            ['require_patient_id', 'Require patient ID / MRN'],
+            ['require_document_type', 'Require known document type'],
+            ['require_document_date', 'Require document date'],
+            ['auto_barcode_if_missing', 'Auto-generate barcode (CD-...)'],
+            ['flag_duplicate_content', 'Flag duplicate content hashes'],
+            ['manual_review_on_ambiguity', 'Route ambiguous types to manual review'],
+            ['quarantine_on_fail', 'Quarantine on gate failure'],
+            ['promote_on_pass', 'Promote to indexed on pass'],
           ] as const
         ).map(([key, label]) => (
           <label
@@ -93,21 +96,21 @@ export function ThresholdsPanel({ config, onSave, onReset, loading }: Thresholds
         ))}
       </div>
 
-      <div className="mt-6 flex flex-wrap justify-end gap-3">
+      <div className="flex flex-wrap justify-end gap-3 border-t border-[#252F3D] pt-5">
         <button
           type="button"
           onClick={onReset}
           disabled={loading}
           className="rounded border border-[#252F3D] bg-[#080F1D] px-4 py-2 text-sm text-[#D9E0E8] hover:border-[#315D91] disabled:opacity-50"
         >
-          Reset Defaults
+          Reset defaults
         </button>
         <button
           type="submit"
           disabled={loading}
-          className="rounded border border-[#C8A96B] bg-[#C8A96B] px-4 py-2 text-sm font-semibold text-[#030509] hover:opacity-90 disabled:opacity-50"
+          className="rounded bg-[#C8A96B] px-4 py-2 text-sm font-semibold text-[#030509] hover:opacity-90 disabled:opacity-50"
         >
-          {loading ? 'Saving...' : 'Save Thresholds'}
+          {loading ? 'Saving...' : 'Save thresholds'}
         </button>
       </div>
     </form>

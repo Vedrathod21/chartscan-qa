@@ -1,21 +1,212 @@
 @import "tailwindcss";
 
 :root {
+  /* Core */
   --cd-black: #030509;
   --cd-midnight: #080f1d;
   --cd-surface: #101827;
+
+  /* Typography */
   --cd-ivory: #f4f3ef;
   --cd-muted: #929cab;
   --cd-silver: #d9e0e8;
+
+  /* Accents */
   --cd-platinum: #aab7c8;
   --cd-gold: #c8a96b;
   --cd-blue: #315d91;
   --cd-violet: #6550a0;
+
+  /* Borders */
   --cd-border: #252f3d;
+
+  /* Fonts */
+  --cd-heading: "Cormorant Garamond", Georgia, serif;
+  --cd-display: "Instrument Serif", Georgia, serif;
+  --cd-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --cd-nav: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --cd-label: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --cd-radius: 14px;
+  --cd-section-space: 120px;
+  --cd-container: 1440px;
+
+  /* Effects */
+  --cd-transition: 400ms ease;
+  --cd-shadow: 0 20px 60px #00000055;
+}
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-nav: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--cd-black);
   color: var(--cd-ivory);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--cd-body);
+  letter-spacing: 0.005em;
+  background-image: radial-gradient(
+      ellipse 70% 45% at 72% 0%,
+      rgba(49, 93, 145, 0.12),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 38% at 12% 100%,
+      rgba(101, 80, 160, 0.08),
+      transparent 70%
+    );
+  background-attachment: fixed;
+}
+
+.font-heading {
+  font-family: var(--cd-heading);
+}
+
+.font-display {
+  font-family: var(--cd-display);
+}
+
+.font-nav {
+  font-family: var(--cd-nav);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Cloud Dynasty Glass Surface */
+.cd-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 15, 29, 0.88) 0%,
+    rgba(3, 5, 9, 0.92) 100%
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(170, 183, 200, 0.16);
+  border-radius: var(--cd-radius);
+  box-shadow: var(--cd-shadow);
+}
+
+/* Signature Light Realm Contrast Band */
+.cd-light-realm {
+  background: linear-gradient(155deg, #f4f3ef 0%, #d9e0e8 60%, #aab7c8 100%);
+  color: #030509;
+  border-radius: var(--cd-radius);
+}
+
+/* Metallic Gradient Outline Button with Light Sweep */
+.cd-btn-metallic {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(200, 169, 107, 0.55);
+  background: linear-gradient(
+    135deg,
+    rgba(200, 169, 107, 0.14) 0%,
+    rgba(8, 15, 29, 0.85) 100%
+  );
+  color: var(--cd-ivory);
+  transition: border-color var(--cd-transition), transform var(--cd-transition),
+    box-shadow var(--cd-transition);
+}
+
+.cd-btn-metallic:hover {
+  border-color: var(--cd-gold);
+  box-shadow: 0 0 24px rgba(200, 169, 107, 0.16);
+}
+
+.cd-btn-metallic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(244, 243, 239, 0.2) 50%,
+    transparent 70%
+  );
+  transition: transform 700ms ease;
+  pointer-events: none;
+}
+
+.cd-btn-metallic:hover::after {
+  transform: translateX(100%);
+}
+
+/* Platinum navigation active underline */
+.cd-nav-underline {
+  position: relative;
+}
+
+.cd-nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--cd-gold), var(--cd-platinum), transparent);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: left center;
+  transition: opacity var(--cd-transition), transform var(--cd-transition);
+}
+
+.cd-nav-underline[data-active="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Subtle celestial entry reveal */
+@keyframes cdFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cd-reveal {
+  animation: cdFadeRise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Gentle cosmic orbit for Dynasty Emblem */
+@keyframes cdSlowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cd-orbit-slow {
+  transform-origin: center;
+  animation: cdSlowOrbit 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cd-reveal,
+  .cd-orbit-slow {
+    animation: none !important;
+  }
+  .cd-btn-metallic::after,
+  .cd-nav-underline::after {
+    transition: none !important;
+  }
 }
