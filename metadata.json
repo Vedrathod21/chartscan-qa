@@ -1,0 +1,6 @@
+{
+  "name": "CHARTSCAN QA",
+  "description": "Closed-loop Scan QA + Auto-Indexing for hybrid clinical documentation by Cloud Dynasty.",
+  "requestFramePermissions": [],
+  "capabilities": []
+}
